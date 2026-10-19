@@ -12,7 +12,21 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('profiles', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary();
+            $table->foreignUuid('user_id')->constrained('users')->cascadeOnDelete();
+
+            // Restored split names
+            $table->string('first_name');
+            $table->string('last_name');
+            $table->string('slug');
+            $table->date('birthday')->nullable();
+
+            // College relationship (Nullable because non-BU individuals won't have one)
+            $table->foreignId('college_id')->nullable()->constrained('colleges')->nullOnDelete();
+
+            $table->string('industry')->nullable();
+            $table->text('interests')->nullable(); // JSON casted
+            $table->string('avatar_url')->nullable();
             $table->timestamps();
         });
     }

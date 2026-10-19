@@ -14,6 +14,8 @@ export default {
         extend: {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Cabin', ...defaultTheme.fontFamily.sans],
+                                clash: ['"Clash Display"', 'sans-serif'],
             },
         },
     },
