@@ -1,41 +1,18 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
-
-// Declarations for the authentication controllers
-use App\Http\Controllers\Auth\AuthenticatedSessionController;
-use App\Http\Controllers\Auth\RegisteredUserController;
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
+use Livewire\Volt\Volt;
 
-use Inertia\Inertia;
-// Public Landing Page
-Route::get('/', function () {
-    return Inertia::render('Welcome');
-});
-
-// Publicly Access  Authentication Routes
 Route::middleware('guest')->group(function () {
-    Route::get('register', [RegisteredUserController::class, 'create'])->name('register');
-    Route::post('register', [RegisteredUserController::class, 'store']);
+    Volt::route('login', 'auth.portal')->name('login');
+    Volt::route('register', 'auth.portal')->name('register');
+    Volt::route('', 'pages.welcome')->name('welcome');
 
-    Route::get('login', [AuthenticatedSessionController::class, 'create'])->name('login');
-    Route::post('login', [AuthenticatedSessionController::class, 'store']);
+    // Placeholder route to resolve the RouteNotFoundException
+        Route::get('forgot-password', function () {
+            return 'Password reset functionality coming soon.';
+        })->name('password.request');
+        Route::get('auth/google', function () {
+                return 'Google OAuth integration coming soon.';
+            })->name('auth.google');
 });
-
-// Authenticated Routes
-Route::middleware('auth')->group(function () {
-    Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
-
-    Route::get('/dashboard', function () {
-        return Inertia::render('Dashboard'); // We will build this layout next
-    })->name('dashboard');
-});
-
-// AUTHENTICATED ROUTES FOR OTHER USER ROLES
-// 
-// 
-// Admin Interface
-// 
-
-require __DIR__.'/auth.php';

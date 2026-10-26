@@ -1,3 +1,5 @@
+<?php
+
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
@@ -8,9 +10,12 @@ use Inertia\Inertia;
 class AuthenticatedSessionController extends Controller
 {
     public function create()
-    {
-        return Inertia::render('Auth/Login');
-    }
+        {
+            // Renders the Portal and slides the overlay to show the Sign In form
+            return Inertia::render('Auth/Portal', [
+                'intendedState' => 'login'
+            ]);
+        }
 
     public function store(Request $request)
     {

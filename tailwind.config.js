@@ -12,12 +12,22 @@ export default {
 
     theme: {
         extend: {
-            fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
-                sans: ['Cabin', ...defaultTheme.fontFamily.sans],
-                                clash: ['"Clash Display"', 'sans-serif'],
-            },
-        },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                },
     },
 
     plugins: [forms],

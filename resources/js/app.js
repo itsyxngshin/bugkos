@@ -2,10 +2,12 @@ import '../css/app.css';
 import './bootstrap';
 
 // Import Cabin locally via Fontsource
+//
 import '@fontsource/cabin/400.css';
 import '@fontsource/cabin/600.css';
 import '@fontsource/cabin/700.css';
-
+import '@fontsource/outfit/600.css';
+import '@fontsource/plus-jakarta-sans/400.css';
 import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createApp, h } from 'vue';

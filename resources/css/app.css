@@ -1,3 +1,25 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@layer components {
+    .explorer-input {
+        @apply w-full px-4 py-2.5 rounded-md border border-slate-300 bg-white/80 focus:bg-white focus:border-slate-500 focus:ring-1 focus:ring-slate-500 transition-colors text-sm placeholder:text-slate-400 text-slate-800 outline-none shadow-sm;
+    }
+}
+
+@layer utilities {
+    /* Circular Geometric Animations */
+    .animate-spin-slow {
+        animation: spin 25s linear infinite;
+    }
+    .animate-spin-slow-reverse {
+        animation: spin 30s linear infinite reverse;
+    }
+    .animate-ripple {
+        animation: ripple 4s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+    }
+
+    @keyframes ripple {
+        0% { transform: scale(0.8); opacity: 1; }
+        100% { transform: scale(2.5); opacity: 0; }
+    }
+}
